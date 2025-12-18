@@ -1,0 +1,32 @@
+import express from "express";
+import bodyParser from "body-parser";
+import cors from "cors";
+import { connectDB } from "./config/db";
+import authRoutes from "./routes/authRoutes";
+import blogRoutes from "./routes/blogRoutes";
+import errorHandler from "./middlewares/errorHandler";
+
+const port = process.env.PORT || 3000;
+const app = express();
+
+app.use(bodyParser.json());
+app.use(cors());
+
+app.use("/api", authRoutes);
+app.use("/api", blogRoutes);
+
+app.use(errorHandler);
+
+const startServer = async () => {
+  try {
+    await connectDB();
+    console.log("Connected to the database successfully.");
+    app.listen(port, () => {
+      console.log(`Server is running on http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error("Failed to start the server:", error);
+    process.exit(1);
+  }
+};
+startServer();
