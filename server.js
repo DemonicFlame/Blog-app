@@ -1,19 +1,20 @@
 import express from "express";
-import bodyParser from "body-parser";
 import cors from "cors";
+import dotenv from "dotenv";
 import { connectDB } from "./config/db";
 import authRoutes from "./routes/authRoutes";
 import blogRoutes from "./routes/blogRoutes";
 import errorHandler from "./middlewares/errorHandler";
 
+dotenv.config();
 const port = process.env.PORT || 3000;
 const app = express();
 
-app.use(bodyParser.json());
+app.use(express.json());
 app.use(cors());
 
-app.use("/api", authRoutes);
-app.use("/api", blogRoutes);
+app.use("/auth", authRoutes);
+app.use("/", blogRoutes);
 
 app.use(errorHandler);
 
