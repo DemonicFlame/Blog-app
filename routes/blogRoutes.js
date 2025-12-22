@@ -1,12 +1,12 @@
 import express from "express";
-import { auth } from "../middlewares/authMiddleware";
+import { auth } from "../middlewares/authMiddleware.js";
 import {
   createBlog,
   getAllBlogs,
   getBlogById,
   updateBlog,
   deleteBlog,
-} from "../controllers/blogController";
+} from "../controllers/blogController.js";
 
 const router = express.Router();
 

@@ -1,10 +1,10 @@
+import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-import { connectDB } from "./config/db";
-import authRoutes from "./routes/authRoutes";
-import blogRoutes from "./routes/blogRoutes";
-import errorHandler from "./middlewares/errorHandler";
+import { connectDB } from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
+import blogRoutes from "./routes/blogRoutes.js";
+import errorHandler from "./middlewares/errorHandler.js";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
